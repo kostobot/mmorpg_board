@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои отклики{% endblock %}
+
+{% block content %}
+<h1>Отклики на мои объявления</h1>
+
+<form method="get">
+  <label>Фильтр по объявлению:</label>
+  <select name="post" onchange="this.form.submit()">
+    <option value="">Все объявления</option>
+
+    {% for post in posts %}
+      <option value="{{ post.id }}"
+        {% if selected_post == post.id|stringformat:"s" %}selected{% endif %}>
+        {{ post.title }}
+      </option>
+    {% endfor %}
+  </select>
+</form>
+
+<hr>
+
+{% for r in responses %}
+  <p>
+    <b>{{ r.post.title }}</b><br>
+    От: {{ r.author }}<br>
+    {{ r.text }}<br>
+    Статус: {{ r.status }}
+
+    {% if r.status == 'pending' %}
+      | <a href="{% url 'responses:accept' r.id %}">Принять</a>
+      | <a href="{% url 'responses:reject' r.id %}">Отклонить</a>
+    {% endif %}
+  </p>
+  <hr>
+{% empty %}
+  <p>Откликов пока нет</p>
+{% endfor %}
+{% endblock %}

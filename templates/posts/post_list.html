@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Объявления{% endblock %}
+
+{% block content %}
+<h1>Объявления</h1>
+
+{% for post in posts %}
+  <h3>
+    <a href="{% url 'posts:detail' post.pk %}">
+      {{ post.title }}
+    </a>
+  </h3>
+  <p>
+    {{ post.category }} |
+    {{ post.author }} |
+    {{ post.created_at|date:"d.m.Y H:i" }}
+  </p>
+  <hr>
+{% empty %}
+  <p>Объявлений пока нет</p>
+{% endfor %}
+{% endblock %}

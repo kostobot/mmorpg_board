@@ -1,0 +1,19 @@
+<nav>
+    <a href="{% url 'posts:list' %}">Объявления</a>
+
+    {% if user.is_authenticated %}
+        | Привет, {{ user.username }}
+        | <a href="{% url 'responses:my_responses' %}">Мои отклики</a>
+        | <a href="{% url 'posts:create' %}">Создать объявление</a>
+
+        | <form method="post" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" style="background:none; border:none; padding:0; color:blue; cursor:pointer;">
+                Выйти
+            </button>
+          </form>
+    {% else %}
+        | <a href="{% url 'users:register' %}">Регистрация</a>
+        | <a href="{% url 'login' %}">Войти</a>
+    {% endif %}
+</nav>
